@@ -1,0 +1,77 @@
+{
+  "name": "open-repository-in-codex",
+  "displayName": "Open repository in Codex",
+  "description": "Open the selected folder or its Git repository root in Codex from the Explorer context menu.",
+  "version": "0.0.1",
+  "publisher": "Linkbai",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LinkBaiGPT/open-repository-in-codex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LinkBaiGPT/open-repository-in-codex/issues"
+  },
+  "homepage": "https://github.com/LinkBaiGPT/open-repository-in-codex#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "codex",
+    "openai",
+    "git",
+    "repository",
+    "context-menu",
+    "explorer"
+  ],
+  "activationEvents": [
+    "onCommand:codexFolderOpener.openInCodex"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexFolderOpener.openInCodex",
+        "title": "Open repository in Codex",
+        "category": "Codex",
+        "icon": "$(terminal)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "codexFolderOpener.openInCodex",
+          "group": "navigation@92"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Open repository in Codex",
+      "properties": {
+        "codexFolderOpener.executablePath": {
+          "type": "string",
+          "default": "codex",
+          "description": "Codex executable command or full path."
+        },
+        "codexFolderOpener.launchMode": {
+          "type": "string",
+          "enum": [
+            "desktopApp",
+            "terminalCli"
+          ],
+          "default": "desktopApp",
+          "description": "How to open the repository. desktopApp runs `codex app <path>`. terminalCli opens a VS Code terminal and runs `codex -C <path>`."
+        },
+        "codexFolderOpener.openSelectedFolderWhenNoGitRoot": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the selected folder when no Git repository root can be found."
+        }
+      }
+    }
+  }
+}
